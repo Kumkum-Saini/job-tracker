@@ -267,7 +267,14 @@ def add_interview(job_id):
     ).first_or_404()
 
     if request.method == "POST":
-        interview_date = request.form["interview_date"]
+        # 
+        date_input = request.form.get("interview_date")
+
+        interview_date = (
+            datetime.strptime(date_input, "%Y-%m-%d").date()
+            if date_input
+            else None
+        )
         interview_type = request.form["interview_type"]
         mode = request.form["mode"]
         notes = request.form["notes"]
