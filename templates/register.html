@@ -1,25 +1,62 @@
-{%extends "base.html" %}
 
-{%block title%}Register{%endblock%}
+{% extends "base.html" %}
 
-{%block content%}
-        <h1>Create Account</h1>
+{% block title %}Register{% endblock %}
 
-        <form method="POST">
-            <label>Name: </label>
-            <input type="text" name="name" required>
+{% block content %}
 
-            <label>Email:</label>
-            <input type="email" name="email" required>
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
 
-            <label>Password</label>
-            <input type="password" name="password" required>
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
 
-            <button type="submit">Register</button>
-        </form>
+                <h2 class="fw-bold text-center mb-2">Create Account</h2>
 
-        <p>
-            Already have an account?
-            <a href="/login">Login</a>
-        </p>
-    {%endblock%}
+                <p class="text-muted text-center mb-4">
+                    Register to start tracking your job applications.
+                </p>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" name="name"
+                               class="form-control"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email"
+                               class="form-control"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password"
+                               class="form-control"
+                               placeholder="Create a password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Register
+                    </button>
+
+                </form>
+
+                <p class="text-center mt-4 mb-0">
+                    Already have an account?
+                    <a href="/login" class="text-decoration-none">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -14,7 +14,7 @@ body {
 /* Navigation bar */
 nav {
     background-color: #1e3a5f;
-    padding: 16px 5%;
+    padding: 15px 5%;
 }
 
 nav a {
@@ -155,4 +155,70 @@ footer {
         display: block;
         overflow-x: auto;
     }
+}
+/* Dashboard status cards */
+.dashboard-stat-card.card {
+    display: block;
+    text-align: left;
+    padding: 0;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Compact UI styling */
+
+body {
+    font-size: 14px;
+}
+
+h1 {
+    font-size: 1.6rem;
+}
+
+h2 {
+    font-size: 1.35rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+h5 {
+    font-size: 1rem;
+}
+
+p, label, input, select, textarea, button {
+    font-size: 14px;
+}
+
+.form-control,
+.form-select {
+    padding: 7px 10px;
+    font-size: 14px;
+}
+
+.btn {
+    font-size: 13px;
+    padding: 7px 13px;
+}
+
+.card-body {
+    padding: 18px !important;
+}
+
+.table {
+    font-size: 13px;
+}
+
+.badge {
+    font-size: 11px;
 }

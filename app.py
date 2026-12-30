@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import LoginManager, login_user, logout_user, login_required, UserMixin, current_user
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -126,7 +126,9 @@ def add_job():
         db.session.add(job)
         db.session.commit()
 
-        return("job added successfully")
+        flash("Job added successfully", "success")
+        return redirect(url_for("add_job"))
+        
 
     return render_template("add_job.html")
 
@@ -152,7 +154,8 @@ def edit_job(job_id):
         job.status = request.form["status"]
 
         db.session.commit()
-        return "Job updated successfully!"
+        flash("Job updated successfully!", "success")
+        return redirect(url_for("jobs"))
 
     return render_template("edit_job.html", job = job)
 
@@ -168,7 +171,8 @@ def delete_job(job_id):
     db.session.delete(job)
     db.session.commit()
 
-    return "Job deleted successfully!"
+    flash("Job deleted successfully!", "success")
+    return redirect(url_for("jobs"))
 
 
 @app.route("/register", methods = ["GET","POST"])
@@ -211,7 +215,8 @@ def login():
             login_user(user)
             return redirect(url_for("dashboard"))
 
-        return "invalid email or password!"
+        flash("Invalid Email or Password!", "success")
+        return redirect(url_for("jobs"))
     return render_template("login.html")
 
 @app.route("/logout")
@@ -290,7 +295,8 @@ def add_interview(job_id):
         db.session.add(interview)
         db.session.commit()
         
-        return "Interview added successfully!"
+        flash("Interview added successfully!", "success")
+        return redirect(url_for("jobs"))
 
     
 

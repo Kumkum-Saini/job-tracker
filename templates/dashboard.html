@@ -1,47 +1,83 @@
-       {% extends "base.html" %}
+         
+{% extends "base.html" %}
 
-       {%block title%} Dashboard {%endblock%}
-       
-       {%block content %}
-         <h1>Job Tracker Dashboard</h1>
+{% block title %}Dashboard{% endblock %}
 
-        <h2>Welcome, {{current_user.name}}</h2>
+{% block content %}
 
-        
-        <div class="cards">
-             
+<div class="mb-4">
+    <h1 class="fw-bold">Job Tracker Dashboard</h1>
+    <p class="text-muted">
+        Welcome back, {{ current_user.name }}!
+        Here's an overview of your job applications.
+    </p>
+</div>
 
-            <div class="card"> 
-                    <h3>Total Job Applications: </h3>
-                   <p>{{total_jobs}}</p>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3">
+
+    <div class="col">
+        <div class="card dashboard-stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Total Applications</p>
+                <h2 class="display-6 fw-bold">{{ total_jobs }}</h2>
             </div>
-        
-           
-
-        <div class="card">
-            <h3>Applied: </h3>
-            <p>{{applied_jobs}}</p></div>
-
-        <div class="card">
-             <h3>Interviews: </h3>
-        <p>{{interview_jobs}}</p>
-
         </div>
-        
-        <div class="card">
-            <h3>Selected: </h3>
-        <p>{{selected_jobs}}</p>
-        </div>
+    </div>
 
-        <div class="card">
-            <h3>Rejected: </h3>
-        <p>{{rejected_jobs}}</p>
+    <div class="col">
+        <div class="card dashboard-stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Applied</p>
+                <h2 class="display-6 fw-bold text-primary">{{ applied_jobs }}</h2>
+            </div>
         </div>
+    </div>
 
-        
+    <div class="col">
+        <div class="card dashboard-stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Interviews</p>
+                <h2 class="display-6 fw-bold text-warning">{{ interview_jobs }}</h2>
+            </div>
         </div>
+    </div>
+
+    <div class="col">
+        <div class="card dashboard-stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Selected</p>
+                <h2 class="display-6 fw-bold text-success">{{ selected_jobs }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card dashboard-stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Rejected</p>
+                <h2 class="display-6 fw-bold text-danger">{{ rejected_jobs }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <h3 class="fw-bold mb-3">Quick Actions</h3>
+
+    <div class="d-flex flex-wrap gap-3">
+
+        <a href="/add-job" class="btn btn-primary">
+            + Add New Job
+        </a>
+
+        <a href="/jobs" class="btn btn-outline-primary">
+            View All Applications
+        </a>
 
     </div>
-        
-     {%endblock%}   
-        
+</div>
+
+
+{% endblock %}
+
