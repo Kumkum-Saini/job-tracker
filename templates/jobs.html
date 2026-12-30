@@ -1,50 +1,84 @@
+
 {% extends "base.html" %}
 
-{%block title%}
-Jobs {%endblock%}
+{% block title %}My Job Applications{% endblock %}
 
-{%block content%}
-        <h1>Job Applications</h1>
+{% block content %}
 
-        
-        <br>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h1 class="fw-bold">Job Applications</h1>
+        <p class="text-muted mb-0">
+            Keep track of all your job applications in one place.
+        </p>
+    </div>
 
-        <table border="1" cellpadding = "10" >
-            <thead>
-                <tr>
-                    <th>Company</th>
-                    <th>Job Title</th>
-                    <th>Location</th>
-                    <th>Salary</th>
-                    <th>Application Date</th>
-                    <th>Status</th></th>
-                    <th>Actions</th>
-                </tr>
+    <a href="/add-job" class="btn btn-primary">
+        + Add New Job
+    </a>
+</div>
 
-            </thead>
-             {%for job in jobs %}
-            <tbody>
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
                     <tr>
-                        <td>{{job.company}}</td>
-                        <td>{{job.job_title}}</td>
-                        <td>{{job.location}}</td>
-                        <td>{{job.salary}}</td>
-                        <td>{{job.application_date}}</td>
-                        <td>{{job.status}}</td>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Application Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td class="fw-semibold">{{ job.company }}</td>
+                        <td>{{ job.job_title }}</td>
+                        <td>{{ job.location }}</td>
+                        <td>{{ job.salary }}</td>
+                        <td>{{ job.application_date }}</td>
+                        <td>{{ job.status }}</td>
 
                         <td>
-                            <a href="/edit-job/{{job.id}}">Edit</a>
-                            |
-                            <a href="/delete-job/{{job.id}}">Delete</a>
-                            |
-                            <a href="/add-interview/{{job.id}}">Add Interview</a>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="/edit-job/{{ job.id }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+
+                                <a href="/delete-job/{{ job.id }}"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+
+                                <a href="/add-interview/{{ job.id }}"
+                                   class="btn btn-sm btn-outline-success">
+                                    Add Interview
+                                </a>
+                            </div>
                         </td>
                     </tr>
-            </tbody>
-            {% endfor %}
-        </table>
-        <br><br>
-        <a href="/add-job" style="text-decoration: none; padding: 10px;">Add New Job</a>
-        <a href="/logout" style="text-decoration: none; padding: 10px;">Logout</a>
-    
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">
+                            No job applications found. Start by adding your first job!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
 {% endblock %}

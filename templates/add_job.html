@@ -1,45 +1,78 @@
-{%extends "base.html" %}
 
-{%block title%} Add Job {%endblock%}
+{% extends "base.html" %}
 
-{%block content%}
+{% block title %}Add Job{% endblock %}
 
-        <h1>Add job Application</h1>
+{% block content %}
+
+<div class="mb-4">
+    <h1 class="fw-bold">Add Job Application</h1>
+    <p class="text-muted">Enter the details of the job you applied for.</p>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
 
         <form method="POST">
-            <label>Company:</label>
-            <input type="text" name="company" required>
 
-            <label>Job Title</label>
-            <input type="text" name="job_title" required>
-            
-            <label>Location:</label>
-        <input type="text" name="location">
-        <br><br>
+            <div class="mb-3">
+                <label class="form-label">Company</label>
+                <input type="text" name="company"
+                       class="form-control" required>
+            </div>
 
-        <label>Salary:</label>
-        <input type="text" name="salary">
-        <br><br>
+            <div class="mb-3">
+                <label class="form-label">Job Title</label>
+                <input type="text" name="job_title"
+                       class="form-control" required>
+            </div>
 
-        <label>Application Date:</label>
-        <input type="date" name="application_date">
-        <br><br>
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+                <input type="text" name="location"
+                       class="form-control">
+            </div>
 
-        <label>Status:</label>
-        <select name="status">
-            <option value="Applied">Applied</option>
-            <option value="Assessment">Assessment</option>
-            <option value="Interview">Interview</option>
-            <option value="Selected">Selected</option>
-            <option value="Rejected">Rejected</option>
+            <div class="mb-3">
+                <label class="form-label">Salary</label>
+                <input type="text" name="salary"
+                       class="form-control">
+            </div>
 
-        </select>
+            <div class="mb-3">
+                <label class="form-label">Application Date</label>
+                <input type="date" name="application_date"
+                       class="form-control">
+            </div>
 
-        <label>Job URL:</label>
-        <input type="text" name="job_url">
-        <br><br>
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="Applied">Applied</option>
+                    <option value="Assessment">Assessment</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
 
-        <button type="submit">AddJob</button>
+            <div class="mb-4">
+                <label class="form-label">Job URL</label>
+                <input type="text" name="job_url"
+                       class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Add Job
+            </button>
+
+            <a href="/jobs" class="btn btn-outline-secondary ms-2">
+                Cancel
+            </a>
 
         </form>
-    {%endblock%}
+
+    </div>
+</div>
+
+{% endblock %}

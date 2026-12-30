@@ -1,41 +1,76 @@
-{%extends "base.html" %}
 
-{%block title%} Edit Job{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Edit Job{% endblock %}
 
 {% block content %}
-        <h1>Edit Job Application</h1>
+
+<div class="mb-4">
+    <h1 class="fw-bold">Edit Job Application</h1>
+    <p class="text-muted">Update your job application details.</p>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
 
         <form method="POST">
-            <label>Company:</label>
 
-            <input type="text" name="company" value="{{job.company}}" required>
+            <div class="mb-3">
+                <label class="form-label">Company</label>
+                <input type="text" name="company"
+                       class="form-control"
+                       value="{{ job.company }}" required>
+            </div>
 
-            <label>Job Title</label>
-            <input type="text" name="job_title" value="{{job.job_title}}" required>
-            
-            <label>Location:</label>
-        <input type="text" name="location" value="{{job.location}}">
-        <br><br>
+            <div class="mb-3">
+                <label class="form-label">Job Title</label>
+                <input type="text" name="job_title"
+                       class="form-control"
+                       value="{{ job.job_title }}" required>
+            </div>
 
-        <label>Salary:</label>
-        <input type="text" name="salary" value="{{job.salary}}">
-        <br><br>
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+                <input type="text" name="location"
+                       class="form-control"
+                       value="{{ job.location }}">
+            </div>
 
-        <br><br>
+            <div class="mb-3">
+                <label class="form-label">Salary</label>
+                <input type="text" name="salary"
+                       class="form-control"
+                       value="{{ job.salary }}">
+            </div>
 
-        <label>Status:</label>
-        <select name="status">
-            <option value="Applied" {% if job.status == "Applied" %} selected {% endif%}>Applied</option>
-            <option value="Assessment" {% if job.status == "Assessment"%} selected {% endif%}>Assessment</option>
-            <option value="Interview" {% if job.status == "Interview"%} selected {% endif%}>Interview</option>
-            <option value="Selected" {% if job.status == " Selected"%} selected {% endif%}>Selected</option>
-            <option value="Rejected" {% if job.status == "Rejected"%} selected {% endif%}>Rejected</option>
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
 
-        </select>
+                    <option value="Applied" {% if job.status == "Applied" %}selected{% endif %}>Applied</option>
 
+                    <option value="Assessment" {% if job.status == "Assessment" %}selected{% endif %}>Assessment</option>
 
-        <button type="submit">Update Job</button>
+                    <option value="Interview" {% if job.status == "Interview" %}selected{% endif %}>Interview</option>
+
+                    <option value="Selected" {% if job.status == "Selected" %}selected{% endif %}>Selected</option>
+
+                    <option value="Rejected" {% if job.status == "Rejected" %}selected{% endif %}>Rejected</option>
+
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Update Job
+            </button>
+
+            <a href="/jobs" class="btn btn-outline-secondary ms-2">
+                Cancel
+            </a>
+
         </form>
 
-        
-    {% endblock%}
+    </div>
+</div>
+
+{% endblock %}
